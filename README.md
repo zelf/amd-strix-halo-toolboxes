@@ -93,18 +93,26 @@ Inside the toolbox:
 llama-cli --list-devices
 ```
 
-### 3. Download Model
-Example: Qwen3 Coder 30B (BF16)
-Consider: setting your Hugging Face HF_TOKEN for faster downloads
-```bash
-HF_XET_HIGH_PERFORMANCE=1 hf download unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF \
-  BF16/Qwen3-Coder-30B-A3B-Instruct-BF16-00001-of-00002.gguf \
-  --local-dir models/qwen3-coder-30B-A3B/
+### 3. Download Models
 
-HF_XET_HIGH_PERFORMANCE=1 hf download unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF \
-  BF16/Qwen3-Coder-30B-A3B-Instruct-BF16-00002-of-00002.gguf \
-  --local-dir models/qwen3-coder-30B-A3B/
+Use `scripts/get_models.sh` to download GGUF models. Downloads are resumable and skip files already present.
+
+```bash
+bash scripts/get_models.sh <model>
 ```
+
+| Model | Command | Size | Notes |
+|:------|:--------|:-----|:------|
+| Qwen3-Coder-Next UD-Q8_K_XL | `bash scripts/get_models.sh qwen3-coder` | ~86 GB | 3 shards. Coding-focused. |
+| Qwen3.5-27B BF16 | `bash scripts/get_models.sh qwen35-27b` | ~54 GB | 2 shards. Dense, full precision. |
+| Qwen3.5-122B-A10B UD-Q4_K_XL | `bash scripts/get_models.sh qwen35-122b` | ~55 GB | 3 shards. MoE (10B active). |
+| GLM-4.7-Flash BF16 | `bash scripts/get_models.sh glm-flash` | ~19 GB | 2 shards. Fast, lightweight. |
+| GPT-oss 120B UD-Q4_K_XL | `bash scripts/get_models.sh gpt-oss-q4` | ~55 GB | 2 shards. |
+| GPT-oss 120B UD-Q6_K_XL | `bash scripts/get_models.sh gpt-oss-q6` | ~75 GB | 2 shards. Higher quality. |
+
+Models download to `/mnt/models/` by default. Override with `MODEL_HOME=/path/to/models`.
+
+> **Tip**: Set your `HF_TOKEN` for faster downloads. The script uses `hf` CLI with `HF_HUB_ENABLE_HF_TRANSFER=1`.
 
 ### 4. Run Inference
 > ⚠️ **IMPORTANT**: Always use **flash attention** (`-fa 1`) and **no-mmap** (`--no-mmap`) on Strix Halo to avoid crashes/slowdowns.

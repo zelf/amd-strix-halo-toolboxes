@@ -108,5 +108,9 @@ RUN printf '%s\n' \
   > /etc/profile.d/rocm.sh && chmod +x /etc/profile.d/rocm.sh \
   && echo 'source /etc/profile.d/rocm.sh' >> /etc/bashrc
 
+# model download helper
+COPY get_models.sh /opt/get_models.sh
+RUN chmod +x /opt/get_models.sh
+
 # shell
 CMD ["/bin/bash"]

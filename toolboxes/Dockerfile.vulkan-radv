@@ -63,5 +63,9 @@ RUN echo "/usr/local/lib"  > /etc/ld.so.conf.d/local.conf \
 COPY gguf-vram-estimator.py /usr/local/bin/gguf-vram-estimator.py
 RUN chmod +x /usr/local/bin/gguf-vram-estimator.py
 
+# model download helper
+COPY get_models.sh /opt/get_models.sh
+RUN chmod +x /opt/get_models.sh
+
 # shell
 CMD ["/bin/bash"]
